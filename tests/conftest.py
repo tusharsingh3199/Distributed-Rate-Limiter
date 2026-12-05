@@ -1,5 +1,7 @@
 import os
 
+# Must be set BEFORE importing the app: settings are read at import time.
+# DB 15 keeps tests away from any real data in DB 0.
 os.environ.setdefault("RL_REDIS_URL", "redis://localhost:6379/15")
 os.environ.setdefault("RL_ADMIN_TOKEN", "test-token")
 
@@ -14,7 +16,7 @@ from app.settings import settings  # noqa: E402
 
 @pytest_asyncio.fixture
 async def redis_client():
-    client = aioredis.from_url(settings.redis_url, decode_responses=True, max_connections=500)
+    client = aioredis.from_url(settings.redis_url, decode_responses=True)
     await client.flushdb()
     yield client
     await client.flushdb()

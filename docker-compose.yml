@@ -1,0 +1,53 @@
+# Start:  docker compose up --build --scale app=2
+# API:    http://localhost:8080      Prometheus: http://localhost:9090
+# Grafana: http://localhost:3000 (admin / admin)
+services:
+  redis:
+    image: redis:7-alpine
+    command: ["redis-server", "--save", "", "--appendonly", "no"]   # limiter data is disposable
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 5
+
+  app:                       # scaled to 2+ replicas to prove limits hold across instances
+    build: .
+    environment:
+      RL_REDIS_URL: redis://redis:6379/0
+      RL_FAIL_MODE: open
+      RL_ADMIN_TOKEN: ${RL_ADMIN_TOKEN:-change-me}
+    depends_on:
+      redis:
+        condition: service_healthy
+    expose:
+      - "8000"               # NOT published: the only way in is through nginx
+
+  nginx:
+    image: nginx:1.27-alpine
+    ports:
+      - "8080:80"
+    volumes:
+      - ./deploy/nginx.conf:/etc/nginx/nginx.conf:ro
+    depends_on:
+      - app
+
+  prometheus:
+    image: prom/prometheus:v2.55.1
+    ports:
+      - "9090:9090"
+    volumes:
+      - ./deploy/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+    depends_on:
+      - app
+
+  grafana:
+    image: grafana/grafana:11.3.1
+    ports:
+      - "3000:3000"
+    environment:
+      GF_SECURITY_ADMIN_PASSWORD: admin
+    volumes:
+      - ./deploy/grafana-datasource.yml:/etc/grafana/provisioning/datasources/datasource.yml:ro
+    depends_on:
+      - prometheus
