@@ -1,21 +1,16 @@
-FROM python:3.12-slim
+FROM python:3.14-slim AS build
+ENV PIP_NO_CACHE_DIR=1 PIP_DISABLE_PIP_VERSION_CHECK=1
+WORKDIR /src
+COPY pyproject.toml README.md LICENSE ./
+COPY src ./src
+RUN python -m venv /opt/venv && /opt/venv/bin/pip install ".[server]"
 
-ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1
+FROM python:3.14-slim
+ENV PATH=/opt/venv/bin:$PATH PYTHONUNBUFFERED=1 PYTHONDONTWRITEBYTECODE=1
+RUN useradd --system --uid 10001 --no-create-home drl
+COPY --from=build /opt/venv /opt/venv
 WORKDIR /srv
-
-COPY requirements.txt .
-RUN pip install --no-cache-dir -r requirements.txt
-
-COPY app ./app
-
-# Run as a non-root user (basic container hardening).
-RUN useradd --create-home appuser
-USER appuser
-
+COPY --chown=drl examples ./examples
+USER drl
 EXPOSE 8000
-HEALTHCHECK --interval=10s --timeout=3s --retries=3 \
-  CMD python -c "import urllib.request; urllib.request.urlopen('http://localhost:8000/health')" || exit 1
-
-# ONE worker per container: scale by adding containers, not processes.
-# (Keeps Prometheus metrics per-container and makes Kubernetes scaling simple later.)
-CMD ["uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "8000"]
+CMD ["uvicorn", "examples.demo_app:app", "--host", "0.0.0.0", "--port", "8000"]

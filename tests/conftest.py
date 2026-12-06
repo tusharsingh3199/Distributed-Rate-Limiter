@@ -1,22 +1,33 @@
 import os
 
-# Must be set BEFORE importing the app: settings are read at import time.
-# DB 15 keeps tests away from any real data in DB 0.
-os.environ.setdefault("RL_REDIS_URL", "redis://localhost:6379/15")
-os.environ.setdefault("RL_ADMIN_TOKEN", "test-token")
+import pytest
+import pytest_asyncio
+from redis.asyncio import Redis
 
-import httpx  # noqa: E402
-import pytest_asyncio  # noqa: E402
-import redis.asyncio as aioredis  # noqa: E402
+from distributed_rate_limiter import RateLimiter
 
-from app.limiter import Limiter  # noqa: E402
-from app.main import app  # noqa: E402
-from app.settings import settings  # noqa: E402
+URL = os.environ.get("DRL_TEST_REDIS_URL", "redis://localhost:6379/15")
+
+
+class FakeClock:
+    def __init__(self, now: int = 1_699_999_980_000) -> None:
+        self.now = now
+
+    def __call__(self) -> int:
+        return self.now
+
+    def advance(self, ms: int) -> None:
+        self.now += ms
+
+
+@pytest.fixture
+def clock() -> FakeClock:
+    return FakeClock()
 
 
 @pytest_asyncio.fixture
 async def redis_client():
-    client = aioredis.from_url(settings.redis_url, decode_responses=True)
+    client = Redis.from_url(URL, max_connections=250)
     await client.flushdb()
     yield client
     await client.flushdb()
@@ -24,14 +35,17 @@ async def redis_client():
 
 
 @pytest_asyncio.fixture
-async def limiter(redis_client):
-    return Limiter(redis_client)
+async def limiter(redis_client, clock):
+    return RateLimiter(redis_client, prefix="t", clock_ms=clock)
 
 
 @pytest_asyncio.fixture
-async def api(redis_client):
-    """HTTP client wired straight to the ASGI app (no network), with lifespan running."""
-    async with app.router.lifespan_context(app):
-        transport = httpx.ASGITransport(app=app)
-        async with httpx.AsyncClient(transport=transport, base_url="http://test") as client:
-            yield client
+async def live_limiter(redis_client):
+    return RateLimiter(redis_client, prefix="t", timeout=5.0, on_error="deny")
+
+
+@pytest_asyncio.fixture
+async def dead_client():
+    client = Redis.from_url("redis://127.0.0.1:1", socket_connect_timeout=0.05)
+    yield client
+    await client.aclose()

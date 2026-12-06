@@ -1,0 +1,33 @@
+groups:
+  - name: distributed_rate_limiter
+    rules:
+      - alert: DrlFailOpen
+        expr: sum(rate(drl_decisions_total{outcome="fail_open"}[1m])) > 0
+        for: 1m
+        labels: {severity: critical}
+        annotations: {summary: "Requests are allowed without limiting because Redis is unreachable"}
+      - alert: DrlFailClosed
+        expr: sum(rate(drl_decisions_total{outcome="fail_closed"}[1m])) > 0
+        for: 1m
+        labels: {severity: critical}
+        annotations: {summary: "Requests are rejected with 503 because Redis is unreachable"}
+      - alert: DrlHighDenyRatio
+        expr: sum(rate(drl_decisions_total{outcome="denied"}[5m])) / sum(rate(drl_decisions_total[5m])) > 0.5
+        for: 10m
+        labels: {severity: warning}
+        annotations: {summary: "More than half of all decisions are denials"}
+      - alert: DrlSlowChecks
+        expr: histogram_quantile(0.99, sum by (le) (rate(drl_check_duration_seconds_bucket[5m]))) > 0.05
+        for: 5m
+        labels: {severity: warning}
+        annotations: {summary: "p99 rate limit check latency is above 50 ms"}
+      - alert: DrlInstanceDown
+        expr: up{job=~"drl.*"} == 0
+        for: 1m
+        labels: {severity: critical}
+        annotations: {summary: "A distributed_rate_limiter instance cannot be scraped"}
+      - alert: RedisDown
+        expr: redis_up == 0
+        for: 1m
+        labels: {severity: critical}
+        annotations: {summary: "Redis is down"}

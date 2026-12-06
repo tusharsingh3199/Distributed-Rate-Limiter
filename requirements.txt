@@ -1,6 +1,0 @@
-fastapi>=0.115
-uvicorn[standard]>=0.34
-redis>=5.2
-prometheus-client>=0.21
-pydantic>=2.12
-pydantic-settings>=2.7

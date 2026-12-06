@@ -1,0 +1,19 @@
+redis:
+  url: ${REDIS_URL:-redis://localhost:6379/0}
+prefix: "{demo}"
+on_error: allow
+timeout: 0.25
+trusted_proxies: ["10.0.0.0/8", "172.16.0.0/12", "192.168.0.0/16"]
+breaker: {failure_threshold: 5, reset_timeout: 3}
+limits:
+  per_ip: {algorithm: gcra, rate: "${IP_RATE:-200000/s}", burst: ${IP_BURST:-200000}}
+  per_key: {algorithm: sliding_window_counter, rate: "${KEY_RATE:-100000/min}"}
+  global: {algorithm: fixed_window, rate: "${GLOBAL_RATE:-1000000/s}"}
+  login: {algorithm: sliding_window_counter, rate: 5/min, on_error: deny}
+rules:
+  - name: login
+    match: {path: /login, methods: [POST]}
+    checks: [{limit: login, key: ip}]
+  - name: api
+    match: {path: "/api/*"}
+    checks: [{limit: per_key, key: "header:X-API-Key"}, {limit: per_ip, key: ip}, {limit: global, key: global}]

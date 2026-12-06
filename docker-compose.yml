@@ -1,53 +1,58 @@
-# Start:  docker compose up --build --scale app=2
-# API:    http://localhost:8080      Prometheus: http://localhost:9090
-# Grafana: http://localhost:3000 (admin / admin)
+name: distributed-rate-limiter
+x-health: &py-health
+  test: ["CMD", "python", "-c", "import urllib.request as u; u.urlopen('http://localhost:8000/livez')"]
+  interval: 5s
+  timeout: 3s
+  retries: 10
 services:
   redis:
-    image: redis:7-alpine
-    command: ["redis-server", "--save", "", "--appendonly", "no"]   # limiter data is disposable
-    healthcheck:
-      test: ["CMD", "redis-cli", "ping"]
-      interval: 5s
-      timeout: 3s
-      retries: 5
-
-  app:                       # scaled to 2+ replicas to prove limits hold across instances
+    image: redis:7.4-alpine
+    command: ["redis-server", "--save", "", "--appendonly", "no", "--maxclients", "20000", "--maxmemory", "256mb", "--maxmemory-policy", "volatile-lru"]
+    healthcheck: {test: ["CMD", "redis-cli", "ping"], interval: 5s, timeout: 3s, retries: 10}
+  redis-exporter:
+    image: oliver006/redis_exporter:v1.66.0
+    environment: {REDIS_ADDR: "redis://redis:6379"}
+    depends_on: [redis]
+  app:
     build: .
-    environment:
-      RL_REDIS_URL: redis://redis:6379/0
-      RL_FAIL_MODE: open
-      RL_ADMIN_TOKEN: ${RL_ADMIN_TOKEN:-change-me}
-    depends_on:
-      redis:
-        condition: service_healthy
-    expose:
-      - "8000"               # NOT published: the only way in is through nginx
-
+    environment: {DRL_CONFIG: /srv/examples/rules.yaml, REDIS_URL: "redis://redis:6379/0", IP_RATE: "${IP_RATE:-200000/s}", IP_BURST: "${IP_BURST:-200000}"}
+    depends_on: {redis: {condition: service_healthy}}
+    healthcheck: *py-health
+    expose: ["8000"]
+    deploy: {replicas: "${APP_REPLICAS:-2}"}
+  server:
+    build: .
+    profiles: ["server"]
+    command: ["drl", "serve", "--config", "/srv/examples/rules.yaml", "--host", "0.0.0.0", "--port", "8000"]
+    environment: {REDIS_URL: "redis://redis:6379/0", DRL_METRICS: "1", DRL_TOKENS: "${DRL_TOKENS:-change-me-change-me-change-me}"}
+    depends_on: {redis: {condition: service_healthy}}
+    healthcheck: *py-health
+    expose: ["8000"]
   nginx:
     image: nginx:1.27-alpine
-    ports:
-      - "8080:80"
-    volumes:
-      - ./deploy/nginx.conf:/etc/nginx/nginx.conf:ro
-    depends_on:
-      - app
-
+    ports: ["8080:80"]
+    volumes: ["./deploy/nginx.conf:/etc/nginx/nginx.conf:ro"]
+    depends_on: {app: {condition: service_healthy}}
+    healthcheck: {test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://localhost/nginx-health"], interval: 5s, timeout: 3s, retries: 10}
   prometheus:
     image: prom/prometheus:v2.55.1
-    ports:
-      - "9090:9090"
-    volumes:
-      - ./deploy/prometheus.yml:/etc/prometheus/prometheus.yml:ro
-    depends_on:
-      - app
-
+    command: ["--config.file=/etc/prometheus/prometheus.yml", "--storage.tsdb.retention.time=7d"]
+    ports: ["9090:9090"]
+    volumes: ["./deploy/prometheus.yml:/etc/prometheus/prometheus.yml:ro", "./deploy/alerts.yml:/etc/prometheus/alerts.yml:ro"]
+    depends_on: [app]
   grafana:
-    image: grafana/grafana:11.3.1
-    ports:
-      - "3000:3000"
-    environment:
-      GF_SECURITY_ADMIN_PASSWORD: admin
+    image: grafana/grafana:11.4.0
+    ports: ["3000:3000"]
+    environment: {GF_SECURITY_ADMIN_PASSWORD: "${GRAFANA_PASSWORD:-admin}", GF_USERS_ALLOW_SIGN_UP: "false"}
     volumes:
-      - ./deploy/grafana-datasource.yml:/etc/grafana/provisioning/datasources/datasource.yml:ro
-    depends_on:
-      - prometheus
+      - ./deploy/grafana/datasource.yml:/etc/grafana/provisioning/datasources/datasource.yml:ro
+      - ./deploy/grafana/dashboards.yml:/etc/grafana/provisioning/dashboards/dashboards.yml:ro
+      - ./deploy/grafana/dashboards:/var/lib/grafana/dashboards:ro
+    depends_on: [prometheus]
+  k6:
+    image: grafana/k6:0.55.0
+    profiles: ["bench"]
+    volumes: ["./benchmarks/k6:/scripts:ro"]
+    environment: {BASE_URL: "http://nginx", RATE: "${RATE:-5000}", DURATION: "${DURATION:-60s}", KEYS: "${KEYS:-10000}"}
+    command: ["run", "/scripts/many_keys.js"]
+    depends_on: {nginx: {condition: service_healthy}}
