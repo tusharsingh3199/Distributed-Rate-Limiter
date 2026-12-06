@@ -1,4 +1,4 @@
-FROM python:3.14-slim AS build
+FROM python:3.15-slim AS build
 ENV PIP_NO_CACHE_DIR=1 PIP_DISABLE_PIP_VERSION_CHECK=1
 WORKDIR /src
 COPY pyproject.toml README.md LICENSE ./
@@ -7,7 +7,7 @@ RUN python -m venv /opt/venv \
  && /opt/venv/bin/pip install ".[server]" \
  && /opt/venv/bin/pip uninstall -y pip
 
-FROM python:3.14-slim
+FROM python:3.15-slim
 ENV PATH=/opt/venv/bin:$PATH PYTHONUNBUFFERED=1 PYTHONDONTWRITEBYTECODE=1
 RUN apt-get update \
  && apt-get upgrade -y --no-install-recommends \
