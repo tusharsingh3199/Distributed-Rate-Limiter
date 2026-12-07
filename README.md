@@ -194,7 +194,7 @@ More design detail: [docs/architecture.md](docs/architecture.md).
 ## Project structure
 
 ```
-distributed-rate-limiter/
+Distributed-Rate-Limiter/
 ├── src/distributed_rate_limiter/
 │   ├── core.py             Rate, Decision, errors, the three algorithms
 │   ├── limiter.py          RateLimiter, Limit, failure handling
@@ -238,7 +238,7 @@ distributed-rate-limiter/
 
 ```bash
 git clone https://github.com/tusharsingh3199/Distributed-Rate-Limiter.git
-cd distributed-rate-limiter
+cd Distributed-Rate-Limiter
 docker compose up --build -d
 ```
 
