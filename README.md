@@ -4,7 +4,7 @@
 
 **Atomic, multi-limit rate limiting for Python services, backed by Redis and Lua.**
 
-[![CI](https://github.com/OWNER/distributed-rate-limiter/actions/workflows/ci.yml/badge.svg)](https://github.com/tusharsingh3199/Distributed-Rate-Limiter/actions/workflows/ci.yml)
+[![CI](https://github.com/tusharsingh3199/distributed-rate-limiter/actions/workflows/ci.yml/badge.svg)](https://github.com/tusharsingh3199/Distributed-Rate-Limiter/actions/workflows/ci.yml)
 ![License](https://img.shields.io/badge/license-MIT-blue.svg)
 ![Python](https://img.shields.io/badge/python-3.11%20%7C%203.12%20%7C%203.13%20%7C%203.14-blue.svg)
 ![Redis](https://img.shields.io/badge/redis-6.2%20%7C%207.4%20%7C%208.0-red.svg)
