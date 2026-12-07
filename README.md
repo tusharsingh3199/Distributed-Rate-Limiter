@@ -11,7 +11,7 @@
 
 </div>
 
-> > **Status: alpha (0.1.0).** Correctness is tested against a real Redis in CI. Benchmarks on AWS (2 vCPU, full stack) are published in [benchmarks/README.md](benchmarks/README.md).
+> **Status: alpha (0.1.0).** Correctness is tested against a real Redis in CI. Benchmarks on AWS (2 vCPU, full stack) are published in [benchmarks/README.md](benchmarks/README.md).
 
 ## Table of contents
 
