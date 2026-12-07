@@ -1,0 +1,280 @@
+07:34:51
+distributed-rate-limiter-grafana-1 0.07% 79.32MiB / 3.723GiB
+distributed-rate-limiter-nginx-1 0.00% 9.172MiB / 3.723GiB
+distributed-rate-limiter-prometheus-1 0.19% 46.71MiB / 3.723GiB
+distributed-rate-limiter-app-2 0.12% 58.61MiB / 3.723GiB
+distributed-rate-limiter-app-4 0.15% 57.97MiB / 3.723GiB
+distributed-rate-limiter-app-3 25.67% 58.52MiB / 3.723GiB
+distributed-rate-limiter-redis-exporter-1 0.00% 8.758MiB / 3.723GiB
+distributed-rate-limiter-app-1 0.29% 58.25MiB / 3.723GiB
+distributed-rate-limiter-redis-1 0.48% 6.957MiB / 3.723GiB
+07:34:57
+distributed-rate-limiter-grafana-1 0.08% 79.32MiB / 3.723GiB
+distributed-rate-limiter-nginx-1 0.00% 9.184MiB / 3.723GiB
+distributed-rate-limiter-prometheus-1 0.06% 47.19MiB / 3.723GiB
+distributed-rate-limiter-app-2 0.24% 59.11MiB / 3.723GiB
+distributed-rate-limiter-app-4 0.16% 57.98MiB / 3.723GiB
+distributed-rate-limiter-app-3 0.17% 58.34MiB / 3.723GiB
+distributed-rate-limiter-redis-exporter-1 0.00% 8.758MiB / 3.723GiB
+distributed-rate-limiter-app-1 0.17% 58.75MiB / 3.723GiB
+distributed-rate-limiter-redis-1 0.47% 7.16MiB / 3.723GiB
+07:35:03
+distributed-rate-limiter-grafana-1 0.08% 79.57MiB / 3.723GiB
+distributed-rate-limiter-nginx-1 1.72% 9.473MiB / 3.723GiB
+distributed-rate-limiter-prometheus-1 0.06% 43.11MiB / 3.723GiB
+distributed-rate-limiter-app-2 0.27% 59.11MiB / 3.723GiB
+distributed-rate-limiter-app-4 0.15% 57.97MiB / 3.723GiB
+distributed-rate-limiter-app-3 4.70% 58.46MiB / 3.723GiB
+distributed-rate-limiter-redis-exporter-1 0.00% 8.758MiB / 3.723GiB
+distributed-rate-limiter-app-1 0.34% 58.75MiB / 3.723GiB
+distributed-rate-limiter-redis-1 0.49% 7.137MiB / 3.723GiB
+07:35:09
+distributed-rate-limiter-grafana-1 0.09% 79.32MiB / 3.723GiB
+distributed-rate-limiter-nginx-1 0.00% 9.168MiB / 3.723GiB
+distributed-rate-limiter-prometheus-1 0.21% 42.99MiB / 3.723GiB
+distributed-rate-limiter-app-2 14.09% 69.11MiB / 3.723GiB
+distributed-rate-limiter-app-4 7.96% 65.26MiB / 3.723GiB
+distributed-rate-limiter-app-3 0.13% 58.27MiB / 3.723GiB
+distributed-rate-limiter-redis-exporter-1 0.75% 9.195MiB / 3.723GiB
+distributed-rate-limiter-app-1 0.14% 58.25MiB / 3.723GiB
+distributed-rate-limiter-redis-1 0.46% 6.887MiB / 3.723GiB
+07:35:15
+distributed-rate-limiter-grafana-1 0.15% 79.32MiB / 3.723GiB
+distributed-rate-limiter-nginx-1 0.00% 9.168MiB / 3.723GiB
+distributed-rate-limiter-prometheus-1 0.13% 43.28MiB / 3.723GiB
+distributed-rate-limiter-app-2 37.27% 58.82MiB / 3.723GiB
+distributed-rate-limiter-app-4 34.90% 58.15MiB / 3.723GiB
+distributed-rate-limiter-app-3 0.14% 58.27MiB / 3.723GiB
+distributed-rate-limiter-redis-exporter-1 0.00% 8.422MiB / 3.723GiB
+distributed-rate-limiter-app-1 0.10% 58.25MiB / 3.723GiB
+distributed-rate-limiter-redis-1 0.57% 7.379MiB / 3.723GiB
+07:35:21
+distributed-rate-limiter-grafana-1 0.06% 79.32MiB / 3.723GiB
+distributed-rate-limiter-nginx-1 0.00% 9.168MiB / 3.723GiB
+distributed-rate-limiter-prometheus-1 0.06% 43.56MiB / 3.723GiB
+distributed-rate-limiter-app-2 0.15% 58.61MiB / 3.723GiB
+distributed-rate-limiter-app-4 0.15% 58.16MiB / 3.723GiB
+distributed-rate-limiter-app-3 0.09% 58.27MiB / 3.723GiB
+distributed-rate-limiter-redis-exporter-1 0.00% 8.863MiB / 3.723GiB
+distributed-rate-limiter-app-1 25.54% 58.56MiB / 3.723GiB
+distributed-rate-limiter-redis-1 2.22% 7.191MiB / 3.723GiB
+07:35:27
+distributed-rate-limiter-grafana-1 0.07% 79.32MiB / 3.723GiB
+distributed-rate-limiter-nginx-1 1.74% 9.238MiB / 3.723GiB
+distributed-rate-limiter-prometheus-1 0.75% 43.32MiB / 3.723GiB
+distributed-rate-limiter-app-2 0.14% 58.61MiB / 3.723GiB
+distributed-rate-limiter-app-4 0.16% 57.97MiB / 3.723GiB
+distributed-rate-limiter-app-3 25.02% 71.71MiB / 3.723GiB
+distributed-rate-limiter-redis-exporter-1 0.00% 8.113MiB / 3.723GiB
+distributed-rate-limiter-app-1 26.06% 58.26MiB / 3.723GiB
+distributed-rate-limiter-redis-1 0.47% 7.387MiB / 3.723GiB
+07:35:33
+distributed-rate-limiter-grafana-1 0.08% 79.31MiB / 3.723GiB
+distributed-rate-limiter-nginx-1 0.00% 9.367MiB / 3.723GiB
+distributed-rate-limiter-prometheus-1 0.07% 43.36MiB / 3.723GiB
+distributed-rate-limiter-app-2 0.09% 58.61MiB / 3.723GiB
+distributed-rate-limiter-app-4 0.29% 58.47MiB / 3.723GiB
+distributed-rate-limiter-app-3 22.08% 58.46MiB / 3.723GiB
+distributed-rate-limiter-redis-exporter-1 0.00% 8.113MiB / 3.723GiB
+distributed-rate-limiter-app-1 0.13% 58.25MiB / 3.723GiB
+distributed-rate-limiter-redis-1 0.47% 7.137MiB / 3.723GiB
+07:35:39
+distributed-rate-limiter-grafana-1 0.05% 79.32MiB / 3.723GiB
+distributed-rate-limiter-nginx-1 0.00% 9.168MiB / 3.723GiB
+distributed-rate-limiter-prometheus-1 0.13% 43.11MiB / 3.723GiB
+distributed-rate-limiter-app-2 0.12% 58.61MiB / 3.723GiB
+distributed-rate-limiter-app-4 0.14% 57.97MiB / 3.723GiB
+distributed-rate-limiter-app-3 0.12% 58.27MiB / 3.723GiB
+distributed-rate-limiter-redis-exporter-1 0.89% 8.352MiB / 3.723GiB
+distributed-rate-limiter-app-1 0.15% 58.25MiB / 3.723GiB
+distributed-rate-limiter-redis-1 0.55% 7.379MiB / 3.723GiB
+07:35:45
+distributed-rate-limiter-grafana-1 0.08% 79.57MiB / 3.723GiB
+distributed-rate-limiter-nginx-1 0.18% 9.598MiB / 3.723GiB
+distributed-rate-limiter-prometheus-1 0.11% 43.12MiB / 3.723GiB
+distributed-rate-limiter-app-2 0.31% 59.11MiB / 3.723GiB
+distributed-rate-limiter-app-4 0.24% 58.22MiB / 3.723GiB
+distributed-rate-limiter-app-3 0.34% 58.52MiB / 3.723GiB
+distributed-rate-limiter-redis-exporter-1 0.00% 8.113MiB / 3.723GiB
+distributed-rate-limiter-app-1 0.28% 58.5MiB / 3.723GiB
+distributed-rate-limiter-redis-1 0.54% 7.379MiB / 3.723GiB
+07:35:51
+distributed-rate-limiter-grafana-1 0.07% 79.32MiB / 3.723GiB
+distributed-rate-limiter-nginx-1 0.00% 9.172MiB / 3.723GiB
+distributed-rate-limiter-prometheus-1 0.06% 43.36MiB / 3.723GiB
+distributed-rate-limiter-app-2 0.25% 58.86MiB / 3.723GiB
+distributed-rate-limiter-app-4 0.15% 57.97MiB / 3.723GiB
+distributed-rate-limiter-app-3 0.15% 58.52MiB / 3.723GiB
+distributed-rate-limiter-redis-exporter-1 0.00% 8.113MiB / 3.723GiB
+distributed-rate-limiter-app-1 0.14% 58.5MiB / 3.723GiB
+distributed-rate-limiter-redis-1 2.33% 7.141MiB / 3.723GiB
+07:35:58
+distributed-rate-limiter-grafana-1 0.14% 79.32MiB / 3.723GiB
+distributed-rate-limiter-nginx-1 2.12% 9.387MiB / 3.723GiB
+distributed-rate-limiter-prometheus-1 0.69% 43.13MiB / 3.723GiB
+distributed-rate-limiter-app-2 26.89% 58.74MiB / 3.723GiB
+distributed-rate-limiter-app-4 12.41% 68.45MiB / 3.723GiB
+distributed-rate-limiter-app-3 0.29% 58.27MiB / 3.723GiB
+distributed-rate-limiter-redis-exporter-1 0.00% 8.184MiB / 3.723GiB
+distributed-rate-limiter-app-1 2.16% 60.25MiB / 3.723GiB
+distributed-rate-limiter-redis-1 0.43% 7.133MiB / 3.723GiB
+07:36:04
+distributed-rate-limiter-grafana-1 0.05% 79.32MiB / 3.723GiB
+distributed-rate-limiter-nginx-1 0.00% 9.168MiB / 3.723GiB
+distributed-rate-limiter-prometheus-1 0.23% 43.12MiB / 3.723GiB
+distributed-rate-limiter-app-2 3.46% 58.61MiB / 3.723GiB
+distributed-rate-limiter-app-4 35.18% 58.3MiB / 3.723GiB
+distributed-rate-limiter-app-3 0.14% 58.27MiB / 3.723GiB
+distributed-rate-limiter-redis-exporter-1 0.70% 8.941MiB / 3.723GiB
+distributed-rate-limiter-app-1 34.81% 58.52MiB / 3.723GiB
+distributed-rate-limiter-redis-1 0.40% 7.383MiB / 3.723GiB
+07:36:07
+distributed-rate-limiter-grafana-1 0.07% 79.32MiB / 3.723GiB
+distributed-rate-limiter-nginx-1 1.66% 9.5MiB / 3.723GiB
+distributed-rate-limiter-prometheus-1 0.64% 43.35MiB / 3.723GiB
+distributed-rate-limiter-app-2 0.12% 58.86MiB / 3.723GiB
+distributed-rate-limiter-app-4 0.16% 57.97MiB / 3.723GiB
+distributed-rate-limiter-app-3 0.24% 58.52MiB / 3.723GiB
+distributed-rate-limiter-redis-exporter-1 0.00% 8.516MiB / 3.723GiB
+distributed-rate-limiter-app-1 0.16% 58.5MiB / 3.723GiB
+distributed-rate-limiter-redis-1 0.42% 7.133MiB / 3.723GiB
+07:36:10
+distributed-rate-limiter-grafana-1 0.06% 79.32MiB / 3.723GiB
+distributed-rate-limiter-nginx-1 0.00% 9.168MiB / 3.723GiB
+distributed-rate-limiter-prometheus-1 0.19% 43.37MiB / 3.723GiB
+distributed-rate-limiter-app-2 0.09% 58.61MiB / 3.723GiB
+distributed-rate-limiter-app-4 8.53% 58.02MiB / 3.723GiB
+distributed-rate-limiter-app-3 25.20% 58.47MiB / 3.723GiB
+distributed-rate-limiter-redis-exporter-1 1.09% 9.016MiB / 3.723GiB
+distributed-rate-limiter-app-1 17.89% 58.4MiB / 3.723GiB
+distributed-rate-limiter-redis-1 0.66% 7.133MiB / 3.723GiB
+07:36:14
+distributed-rate-limiter-grafana-1 0.08% 79.32MiB / 3.723GiB
+distributed-rate-limiter-nginx-1 0.00% 9.168MiB / 3.723GiB
+distributed-rate-limiter-prometheus-1 0.06% 43.36MiB / 3.723GiB
+distributed-rate-limiter-app-2 26.06% 58.82MiB / 3.723GiB
+distributed-rate-limiter-app-4 0.29% 58.22MiB / 3.723GiB
+distributed-rate-limiter-app-3 0.11% 58.27MiB / 3.723GiB
+distributed-rate-limiter-redis-exporter-1 0.00% 8.574MiB / 3.723GiB
+distributed-rate-limiter-app-1 0.12% 58.25MiB / 3.723GiB
+distributed-rate-limiter-redis-1 0.44% 7.348MiB / 3.723GiB
+07:36:20
+distributed-rate-limiter-grafana-1 0.05% 79.32MiB / 3.723GiB
+distributed-rate-limiter-nginx-1 12.39% 12.2MiB / 3.723GiB
+distributed-rate-limiter-prometheus-1 0.19% 43.13MiB / 3.723GiB
+distributed-rate-limiter-app-2 48.52% 59MiB / 3.723GiB
+distributed-rate-limiter-app-4 41.06% 68.93MiB / 3.723GiB
+distributed-rate-limiter-app-3 25.05% 59.95MiB / 3.723GiB
+distributed-rate-limiter-redis-exporter-1 0.00% 8.707MiB / 3.723GiB
+distributed-rate-limiter-app-1 38.20% 67.49MiB / 3.723GiB
+distributed-rate-limiter-redis-1 12.64% 7.66MiB / 3.723GiB
+07:36:26
+distributed-rate-limiter-grafana-1 0.05% 79.32MiB / 3.723GiB
+distributed-rate-limiter-nginx-1 14.81% 12.8MiB / 3.723GiB
+distributed-rate-limiter-prometheus-1 0.13% 43.14MiB / 3.723GiB
+distributed-rate-limiter-app-2 60.34% 58.94MiB / 3.723GiB
+distributed-rate-limiter-app-4 25.62% 59MiB / 3.723GiB
+distributed-rate-limiter-app-3 25.30% 58.88MiB / 3.723GiB
+distributed-rate-limiter-redis-exporter-1 0.00% 8.758MiB / 3.723GiB
+distributed-rate-limiter-app-1 25.35% 58.78MiB / 3.723GiB
+distributed-rate-limiter-redis-1 15.07% 8.098MiB / 3.723GiB
+07:36:32
+distributed-rate-limiter-grafana-1 0.05% 59.28MiB / 3.723GiB
+distributed-rate-limiter-nginx-1 15.46% 11.88MiB / 3.723GiB
+distributed-rate-limiter-prometheus-1 0.16% 43.49MiB / 3.723GiB
+distributed-rate-limiter-app-2 38.14% 59.1MiB / 3.723GiB
+distributed-rate-limiter-app-4 23.71% 58.44MiB / 3.723GiB
+distributed-rate-limiter-app-3 23.87% 58.96MiB / 3.723GiB
+distributed-rate-limiter-redis-exporter-1 0.00% 8.766MiB / 3.723GiB
+distributed-rate-limiter-app-1 23.72% 58.68MiB / 3.723GiB
+distributed-rate-limiter-redis-1 13.98% 8.75MiB / 3.723GiB
+07:36:38
+distributed-rate-limiter-grafana-1 0.10% 59.28MiB / 3.723GiB
+distributed-rate-limiter-nginx-1 18.59% 11.54MiB / 3.723GiB
+distributed-rate-limiter-prometheus-1 0.27% 43.25MiB / 3.723GiB
+distributed-rate-limiter-app-2 23.07% 58.91MiB / 3.723GiB
+distributed-rate-limiter-app-4 23.42% 58.16MiB / 3.723GiB
+distributed-rate-limiter-app-3 23.20% 58.74MiB / 3.723GiB
+distributed-rate-limiter-redis-exporter-1 1.23% 8.367MiB / 3.723GiB
+distributed-rate-limiter-app-1 23.01% 58.38MiB / 3.723GiB
+distributed-rate-limiter-redis-1 14.44% 8.539MiB / 3.723GiB
+07:36:45
+distributed-rate-limiter-grafana-1 0.16% 59.28MiB / 3.723GiB
+distributed-rate-limiter-nginx-1 16.05% 11.84MiB / 3.723GiB
+distributed-rate-limiter-prometheus-1 0.20% 43.25MiB / 3.723GiB
+distributed-rate-limiter-app-2 38.68% 59.19MiB / 3.723GiB
+distributed-rate-limiter-app-4 24.19% 58.11MiB / 3.723GiB
+distributed-rate-limiter-app-3 36.92% 58.72MiB / 3.723GiB
+distributed-rate-limiter-redis-exporter-1 0.00% 8.367MiB / 3.723GiB
+distributed-rate-limiter-app-1 23.85% 58.59MiB / 3.723GiB
+distributed-rate-limiter-redis-1 14.14% 8.93MiB / 3.723GiB
+07:36:51
+distributed-rate-limiter-grafana-1 0.03% 59.28MiB / 3.723GiB
+distributed-rate-limiter-nginx-1 13.42% 12.28MiB / 3.723GiB
+distributed-rate-limiter-prometheus-1 0.12% 43.27MiB / 3.723GiB
+distributed-rate-limiter-app-2 53.28% 72.35MiB / 3.723GiB
+distributed-rate-limiter-app-4 26.77% 58.77MiB / 3.723GiB
+distributed-rate-limiter-app-3 45.65% 58.84MiB / 3.723GiB
+distributed-rate-limiter-redis-exporter-1 0.00% 8.418MiB / 3.723GiB
+distributed-rate-limiter-app-1 26.55% 58.34MiB / 3.723GiB
+distributed-rate-limiter-redis-1 12.47% 9.105MiB / 3.723GiB
+07:36:57
+distributed-rate-limiter-grafana-1 0.04% 59.28MiB / 3.723GiB
+distributed-rate-limiter-nginx-1 12.64% 11.35MiB / 3.723GiB
+distributed-rate-limiter-prometheus-1 0.14% 43.27MiB / 3.723GiB
+distributed-rate-limiter-app-2 55.06% 69.88MiB / 3.723GiB
+distributed-rate-limiter-app-4 25.07% 58.61MiB / 3.723GiB
+distributed-rate-limiter-app-3 53.46% 70.06MiB / 3.723GiB
+distributed-rate-limiter-redis-exporter-1 0.00% 8.688MiB / 3.723GiB
+distributed-rate-limiter-app-1 25.40% 58.3MiB / 3.723GiB
+distributed-rate-limiter-redis-1 13.83% 9.074MiB / 3.723GiB
+07:37:03
+distributed-rate-limiter-grafana-1 0.05% 59.3MiB / 3.723GiB
+distributed-rate-limiter-nginx-1 15.09% 11.64MiB / 3.723GiB
+distributed-rate-limiter-prometheus-1 0.29% 48.06MiB / 3.723GiB
+distributed-rate-limiter-app-2 48.85% 69.2MiB / 3.723GiB
+distributed-rate-limiter-app-4 24.46% 58.25MiB / 3.723GiB
+distributed-rate-limiter-app-3 48.24% 68.66MiB / 3.723GiB
+distributed-rate-limiter-redis-exporter-1 1.06% 8.793MiB / 3.723GiB
+distributed-rate-limiter-app-1 25.16% 58.8MiB / 3.723GiB
+distributed-rate-limiter-redis-1 13.41% 8.902MiB / 3.723GiB
+07:37:10
+distributed-rate-limiter-grafana-1 0.04% 59.3MiB / 3.723GiB
+distributed-rate-limiter-nginx-1 14.38% 11.83MiB / 3.723GiB
+distributed-rate-limiter-prometheus-1 0.24% 56.79MiB / 3.723GiB
+distributed-rate-limiter-app-2 35.67% 66.71MiB / 3.723GiB
+distributed-rate-limiter-app-4 23.43% 58.59MiB / 3.723GiB
+distributed-rate-limiter-app-3 36.17% 66.91MiB / 3.723GiB
+distributed-rate-limiter-redis-exporter-1 0.00% 8.988MiB / 3.723GiB
+distributed-rate-limiter-app-1 23.77% 58.68MiB / 3.723GiB
+distributed-rate-limiter-redis-1 13.52% 8.586MiB / 3.723GiB
+07:37:16
+distributed-rate-limiter-grafana-1 0.06% 59.32MiB / 3.723GiB
+distributed-rate-limiter-nginx-1 12.90% 10.24MiB / 3.723GiB
+distributed-rate-limiter-prometheus-1 0.14% 47.64MiB / 3.723GiB
+distributed-rate-limiter-app-2 17.35% 59.33MiB / 3.723GiB
+distributed-rate-limiter-app-4 16.79% 58.36MiB / 3.723GiB
+distributed-rate-limiter-app-3 17.21% 58.81MiB / 3.723GiB
+distributed-rate-limiter-redis-exporter-1 0.00% 9.113MiB / 3.723GiB
+distributed-rate-limiter-app-1 17.05% 58.55MiB / 3.723GiB
+distributed-rate-limiter-redis-1 14.41% 8.898MiB / 3.723GiB
+07:37:22
+distributed-rate-limiter-grafana-1 0.07% 59.48MiB / 3.723GiB
+distributed-rate-limiter-nginx-1 0.00% 9.168MiB / 3.723GiB
+distributed-rate-limiter-prometheus-1 0.14% 48.39MiB / 3.723GiB
+distributed-rate-limiter-app-2 25.75% 58.8MiB / 3.723GiB
+distributed-rate-limiter-app-4 0.15% 57.99MiB / 3.723GiB
+distributed-rate-limiter-app-3 0.34% 58.52MiB / 3.723GiB
+distributed-rate-limiter-redis-exporter-1 0.00% 9.137MiB / 3.723GiB
+distributed-rate-limiter-app-1 0.12% 58.25MiB / 3.723GiB
+distributed-rate-limiter-redis-1 0.44% 8.832MiB / 3.723GiB
+07:37:29
+distributed-rate-limiter-grafana-1 0.06% 61.41MiB / 3.723GiB
+distributed-rate-limiter-nginx-1 0.00% 9.168MiB / 3.723GiB
+distributed-rate-limiter-prometheus-1 0.06% 49.07MiB / 3.723GiB
+distributed-rate-limiter-app-2 5.63% 58.61MiB / 3.723GiB
+distributed-rate-limiter-app-4 0.31% 58.23MiB / 3.723GiB
+distributed-rate-limiter-app-3 33.23% 58.33MiB / 3.723GiB
+distributed-rate-limiter-redis-exporter-1 0.00% 9.164MiB / 3.723GiB
+distributed-rate-limiter-app-1 32.89% 58.54MiB / 3.723GiB
+distributed-rate-limiter-redis-1 2.24% 8.707MiB / 3.723GiB

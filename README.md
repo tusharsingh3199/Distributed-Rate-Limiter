@@ -4,14 +4,14 @@
 
 **Atomic, multi-limit rate limiting for Python services, backed by Redis and Lua.**
 
-[![CI](https://github.com/tusharsingh3199/distributed-rate-limiter/actions/workflows/ci.yml/badge.svg)](https://github.com/tusharsingh3199/Distributed-Rate-Limiter/actions/workflows/ci.yml)
+[![CI](https://github.com/tusharsingh3199/Distributed-Rate-Limiter/actions/workflows/ci.yml/badge.svg)](https://github.com/tusharsingh3199/Distributed-Rate-Limiter/actions/workflows/ci.yml)
 ![License](https://img.shields.io/badge/license-MIT-blue.svg)
 ![Python](https://img.shields.io/badge/python-3.11%20%7C%203.12%20%7C%203.13%20%7C%203.14-blue.svg)
 ![Redis](https://img.shields.io/badge/redis-6.2%20%7C%207.4%20%7C%208.0-red.svg)
 
 </div>
 
-> **Status: alpha (0.1.0).** Correctness is tested against a real Redis in CI. No throughput numbers are published yet; [run the benchmarks](benchmarks/README.md) to measure your own hardware.
+> > **Status: alpha (0.1.0).** Correctness is tested against a real Redis in CI. Benchmarks on AWS (2 vCPU, full stack) are published in [benchmarks/README.md](benchmarks/README.md).
 
 ## Table of contents
 
@@ -258,6 +258,8 @@ for i in $(seq 1 7); do curl -s -o /dev/null -w "%{http_code}\n" -X POST http://
 The login rule allows 5 requests per minute per client IP, so the last two return `429`. Locally, Docker routes requests through a private gateway address, so all your requests share one IP bucket. That is expected on a laptop.
 
 Tunables passed through Compose: `APP_REPLICAS`, `IP_RATE`, `IP_BURST`, `GRAFANA_PASSWORD`, `DRL_TOKENS`. After changing `APP_REPLICAS`, run `docker compose restart nginx` so it picks up the new replicas.
+
+Note: the example limits in `examples/rules.yaml` are set very high so load tests aren't throttled. Lower `IP_RATE` and `IP_BURST` to see limiting in action.
 
 ### Run locally without Docker
 
@@ -510,7 +512,18 @@ Deployment checklist and reporting process: [SECURITY.md](SECURITY.md).
 
 ## Benchmarking
 
-The repository ships k6 scenarios (many keys, hot key, spike, flood) and an in-process decisions benchmark, plus a methodology for reporting honest numbers. Results are intentionally blank until you run them on your hardware. See [benchmarks/README.md](benchmarks/README.md).
+Measured on AWS (ap-southeast-2): the load generator (k6) on one 2-vCPU instance, and the app (4 replicas), nginx and Redis together on another. Full method, raw data and screenshots are in [benchmarks/README.md](benchmarks/README.md).
+
+| Scenario | Result |
+|---|---|
+| 1,000 req/s through nginx, 3 runs (median) | p50 1.20 ms, p95 7.9 ms, p99 21 ms, 0% errors |
+| 1,200 req/s (median of 3) | p95 83 ms, p99 214 ms, 0% errors; tail latency degrades |
+| Overload (5,000 req/s offered) | throughput plateaus near 1,235 req/s |
+| Library only (`decisions.py`, one process) | about 8,000–8,300 decisions/s |
+| Redis outage, `allow` | 0% errors, requests continue unlimited |
+| Redis outage, `deny` | 503s while Redis is down; breaker recovered within ~3 s of Redis returning |
+
+These are single-host numbers on 2 vCPUs, not production capacity.
 
 ## Known limitations and roadmap
 

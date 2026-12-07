@@ -1,0 +1,4 @@
+{"decisions_per_s": 8034, "p50_ms": 26.96, "p95_ms": 61.429, "p99_ms": 87.532, "concurrency": 256, "workload": "10000_keys"}
+{"decisions_per_s": 8152, "p50_ms": 26.414, "p95_ms": 56.01, "p99_ms": 67.021, "concurrency": 256, "workload": "hot_key"}
+{"decisions_per_s": 8157, "p50_ms": 26.597, "p95_ms": 54.524, "p99_ms": 64.622, "concurrency": 256, "workload": "10000_keys"}
+{"decisions_per_s": 8334, "p50_ms": 25.953, "p95_ms": 54.189, "p99_ms": 70.636, "concurrency": 256, "workload": "hot_key"}

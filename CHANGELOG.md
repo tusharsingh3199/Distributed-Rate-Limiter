@@ -4,6 +4,12 @@ Format follows Keep a Changelog; versions follow Semantic Versioning.
 
 ## [Unreleased]
 
+### Added
+- AWS benchmark results in `benchmarks/results`: many keys, hot key, overload, library-only throughput, and Redis outage in both `allow` and `deny` modes, with dashboard screenshots and raw k6 output.
+
+### Fixed
+- README: CI badge URL and the `cd` command in the quick start.
+
 ## [0.1.0] - unreleased
 
 ### Added
